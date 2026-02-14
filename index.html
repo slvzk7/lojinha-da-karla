@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lojinha da Karla | Moda Premium</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS (CSS) --- */
+        :root {
+            --cor-primaria: #111111; /* Preto quase absoluto */
+            --cor-secundaria: #C5A059; /* Dourado Premium */
+            --cor-fundo: #FAFAFA; /* Off-white */
+            --cor-texto: #555555;
+            --borda: #e1e1e1;
+            --sombra: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-primaria);
+            overflow-x: hidden; /* Evita rolagem horizontal */
+        }
+
+        h1, h2, h3 { font-family: 'Cinzel', serif; letter-spacing: 1px; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        button { cursor: pointer; border: none; outline: none; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- CABEÇALHO (HEADER) --- */
+        header {
+            background: white;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--sombra);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 700; text-transform: uppercase; }
+        .logo span { color: var(--cor-secundaria); }
+
+        nav ul { display: flex; gap: 2rem; }
+        nav a:hover { color: var(--cor-secundaria); }
+
+        .header-icons { display: flex; gap: 1.5rem; font-size: 1.2rem; align-items: center; }
+        .cart-trigger { position: relative; cursor: pointer; }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--cor-secundaria);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* --- HERO SECTION (BANNER) --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; margin-bottom: 2rem; letter-spacing: 2px; text-transform: uppercase; }
+        
+        .btn-cta {
+            padding: 1rem 2.5rem;
+            background: white;
+            color: var(--cor-primaria);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-cta:hover { background: var(--cor-secundaria); color: white; }
+
+        /* --- PRODUTOS --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
+        .section-title { text-align: center; margin-bottom: 3rem; font-size: 2.2rem; position: relative; }
+        .section-title::after {
+            content: ''; display: block; width: 60px; height: 3px; 
+            background: var(--cor-secundaria); margin: 15px auto 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid var(--borda);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover { transform: translateY(-5px); box-shadow: var(--sombra); }
+
+        .product-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .product-info { padding: 1.5rem; text-align: center; }
+        .product-cat { color: #999; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .product-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .product-price { color: var(--cor-secundaria); font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; }
+
+        .btn-add {
+            width: 100%;
+            padding: 10px;
+            background: var(--cor-primaria);
+            color: white;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        .btn-add:hover { background: var(--cor-secundaria); }
+
+        /* --- BARRA LATERAL (CARRINHO) --- */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 400px;
+            height: 100%;
+            background: white;
+            z-index: 2000;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .sidebar.active { right: 0; }
+        
+        .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--borda); padding-bottom: 1rem; }
+        .close-btn { font-size: 1.5rem; cursor: pointer; }
+
+        .cart-items { flex: 1; overflow-y: auto; }
+        
+        .cart-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid #eee; padding-bottom: 1rem; }
+        .cart-item img { width: 70px; height: 70px; object-fit: cover; }
+        .item-details h4 { font-size: 0.9rem; margin-bottom: 5px; }
+        .remove-item { color: red; font-size: 0.8rem; cursor: pointer; text-decoration: underline; }
+
+        .cart-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--borda); }
+        .total-row { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem; }
+        
+        .btn-checkout {
+            width: 100%;
+            background: #25D366; /* Cor WhatsApp */
+            color: white;
+            padding: 1rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        /* --- FOOTER --- */
+        footer { background: var(--cor-primaria); color: white; padding: 4rem 2rem 1rem; text-align: center; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; text-align: left; margin-bottom: 3rem; }
+        .footer-col h4 { color: var(--cor-secundaria); margin-bottom: 1.5rem; }
+        .footer-col ul li { margin-bottom: 0.8rem; color: #aaa; }
+        .payment-icons { font-size: 2rem; margin-top: 10px; display: flex; gap: 15px; color: #ccc; }
+        .copy { border-top: 1px solid #333; padding-top: 2rem; color: #666; font-size: 0.9rem; }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; } /* Simplificado para mobile */
+            .sidebar { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Lojinha do <span>Silva</span></div>
+        <nav>
+            <ul>
+                <li><a href="#">Início</a></li>
+                <li><a href="#lancamentos">Coleção</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <div class="cart-trigger" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="contagem-carrinho">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar" id="sidebar-carrinho">
+        <div class="sidebar-header">
+            <h3>Seu Carrinho</h3>
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-items" id="itens-carrinho">
+            <p style="text-align: center; color: #999; margin-top: 2rem">Seu carrinho está vazio.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="preco-total">R$ 0,00</span>
+            </div>
+            <button class="btn-checkout" onclick="finalizarCompra()">
+                <i class="fab fa-whatsapp"></i> Finalizar Pedido
+            </button>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div>
+            <h1>Elegância em cada detalhe</h1>
+            <p>Nova coleção Outono/Inverno 2024</p>
+            <a href="#lancamentos"><button class="btn-cta">Ver Produtos</button></a>
+        </div>
+    </section>
+
+    <section class="container" id="lancamentos">
+        <h2 class="section-title">Destaques da Lojinha</h2>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="product-img" alt="Camiseta">
+                <div class="product-info">
+                    <div class="product-cat">Casual</div>
+                    <h3 class="product-name">Camiseta Silva Basic</h3>
+                    <div class="product-price">R$ 79,90</div>
+                    <button class="btn-add" onclick="adicionarAoCarrinho('Camiseta Silva Basic', 79.90, 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=60')">Comprar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="product-img" alt="Jaqueta">
+                <div class="product-info">
+                    <div class="product-cat">Inverno</div>
+                    <h3 class="product-name">Jaqueta Couro Premium</h3>
+                    <div class="product-price">R$ 349,90</div>
+                    <button class="btn-add" onclick="adicionarAoCarrinho('Jaqueta Couro Premium', 349.90, 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=60')">Comprar</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="product-img" alt="Tênis">
+                <div class="product-info">
+                    <div class="product-cat">Calçados</div>
+                    <h3 class="product-name">Sneaker Urbano Red</h3>
+                    <div class="product-price">R$ 299,00</div>
+                    <button class="btn-add" onclick="adicionarAoCarrinho('Sneaker Urbano Red', 299.00, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=60')">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="product-img" alt="Camisa Social">
+                <div class="product-info">
+                    <div class="product-cat">Social</div>
+                    <h3 class="product-name">Camisa Slim Fit Preta</h3>
+                    <div class="product-price">R$ 120,00</div>
+                    <button class="btn-add" onclick="adicionarAoCarrinho('Camisa Slim Fit Preta', 120.00, 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=60')">Comprar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Sobre Nós</h4>
+                <p>A Lojinha do Silva traz o melhor da moda masculina e feminina com preço justo e qualidade impecável.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Atendimento</h4>
+                <ul>
+                    <li>(11) 99999-9999</li>
+                    <li>contato@lojinhadosilva.com.br</li>
+                    <li>Seg - Sex: 9h às 18h</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Formas de Pagamento</h4>
+                <p>Aceitamos Pix e Cartões</p>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fas fa-qrcode"></i> </div>
+            </div>
+        </div>
+        <div class="copy">
+            &copy; 2024 Lojinha da karla. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Array para guardar os produtos
+        let carrinho = [];
+
+        // Elementos do DOM
+        const sidebar = document.getElementById('sidebar-carrinho');
+        const listaItens = document.getElementById('itens-carrinho');
+        const totalElemento = document.getElementById('preco-total');
+        const contadorCarrinho = document.getElementById('contagem-carrinho');
+
+        // Função para abrir/fechar carrinho
+        function toggleCart() {
+            sidebar.classList.toggle('active');
+        }
+
+        // Adicionar item ao array
+        function adicionarAoCarrinho(nome, preco, imagem) {
+            carrinho.push({ nome, preco, imagem });
+            atualizarCarrinho();
+            toggleCart(); // Abre o carrinho automaticamente ao comprar
+        }
+
+        // Remover item do array
+        function removerDoCarrinho(index) {
+            carrinho.splice(index, 1);
+            atualizarCarrinho();
+        }
+
+        // Renderizar o carrinho na tela
+        function atualizarCarrinho() {
+            listaItens.innerHTML = ''; // Limpa a lista visual
+            let total = 0;
+
+            if (carrinho.length === 0) {
+                listaItens.innerHTML = '<p style="text-align: center; color: #999; margin-top: 2rem">Seu carrinho está vazio.</p>';
+            } else {
+                carrinho.forEach((item, index) => {
+                    total += item.preco;
+                    
+                    const div = document.createElement('div');
+                    div.classList.add('cart-item');
+                    div.innerHTML = `
+                        <img src="${item.imagem}" alt="${item.nome}">
+                        <div class="item-details">
+                            <h4>${item.nome}</h4>
+                            <p>R$ ${item.preco.toFixed(2)}</p>
+                            <span class="remove-item" onclick="removerDoCarrinho(${index})">Remover</span>
+                        </div>
+                    `;
+                    listaItens.appendChild(div);
+                });
+            }
+
+            // Atualiza totais
+            totalElemento.innerText = `R$ ${total.toFixed(2)}`;
+            contadorCarrinho.innerText = carrinho.length;
+        }
+
+        // Simulação de Checkout via WhatsApp
+        function finalizarCompra() {
+            if (carrinho.length === 0) {
+                alert("Seu carrinho está vazio!");
+                return;
+            }
+
+            let mensagem = "Olá! Gostaria de finalizar meu pedido na Lojinha do Silva:\n\n";
+            let total = 0;
+
+            carrinho.forEach(item => {
+                mensagem += `- ${item.nome}: R$ ${item.preco.toFixed(2)}\n`;
+                total += item.preco;
+            });
+
+            mensagem += `\n*Total: R$ ${total.toFixed(2)}*`;
+            mensagem += `\n\nForma de pagamento preferida: ( ) Pix  ( ) Cartão`;
+
+            // Codifica a mensagem para URL
+            const textoCodificado = encodeURIComponent(mensagem);
+            
+            // Link para o WhatsApp (Substitua o número 5511999999999 pelo seu real)
+            const linkWhatsApp = `https://wa.me/5511999999999?text=${textoCodificado}`;
+            
+            // Abre em nova aba
+            window.open(linkWhatsApp, '_blank');
+        }
+    </script>
+
+</body>
+</html>
